@@ -14,7 +14,8 @@ Do not invent parallel colors, type scales, focus rings, or control heights. Com
 ## Scope
 
 - Authenticated app surfaces use `apps/ui/src/App.css`.
-- The logged-out public shell (`apps/ui/index.html`, `apps/ui/src/public-shell.css`, and `PublicLoginShell`) is intentionally minimal and separate. Do not migrate product UI patterns into it.
+- The logged-out landing page is static HTML in `apps/ui/index.html`, styled by `apps/ui/src/public-landing.css` (no React, no Tailwind, so first paint stays fast). It follows Monochrome Control through mirrored tokens in that file. Keep the `public-auth-link` / `public-auth-label` / `public-auth-progress` ids: `public-main.ts` wires sign-in through them. Copy must be claims the code backs; no third-party logos.
+- The React access shells (`PublicAccessShell`, `PendingApprovalShell`, `apps/ui/src/public-shell.css`) stay minimal: sign-in, retry, and pending states only.
 - `apps/ui/authenticated.html` owns the pre-hydration theme bootstrap. The app is dark-only: first paint hardcodes the palette (`#000000` background, `#f5f5f5` text, Geist) and the theme-color meta tag is `#000000`. No runtime theme switch.
 
 ## Product posture
@@ -587,6 +588,6 @@ Forbidden patterns for new or touched authenticated UI:
 - Undocumented `z-[N]` values.
 - Title Case in product copy; use sentence case (there is no uppercase register — not even for labels or chips). See `## Copy`.
 - New badges or pills unless the shared badge/pill primitive owns the shape — and it is square, not rounded.
-- Adding product or marketing content to the logged-out shell.
+- Adding product or marketing content to the React access shells; it belongs on the static landing page.
 
 When existing code violates this contract, fix it only within the requested scope. Do not turn a narrow visual task into a broad cleanup.

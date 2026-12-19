@@ -3,7 +3,11 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="theme-color" content="#111110" />
+    <meta name="theme-color" content="#000000" />
+    <meta
+      name="description"
+      content="Cycloid is a background coding agent. Send a task from Slack, GitHub, Linear, Jira, or the API and get a pull request opened as you."
+    />
     <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
     <link rel="icon" href="/favicon-16.png" sizes="16x16" type="image/png" />
     <link rel="apple-touch-icon" href="/favicon-180.png" />
@@ -11,7 +15,8 @@
     <link rel="preconnect" href="https://o4510976731643904.ingest.us.sentry.io" crossorigin />
     <link rel="modulepreload" href="/src/public-main.ts" />
     <script type="module" src="/src/font-preload.ts"></script>
-    <title>Sign in — Cycloid</title>
+    <title>Cycloid — Send a task. Get a pull request.</title>
+    <link rel="stylesheet" href="/src/public-landing.css" />
     <style>
       html,
       body,
@@ -22,7 +27,7 @@
 
       body {
         margin: 0;
-        background: #111110;
+        background: #000000;
         color: #ededec;
         font-family:
           "Inter Tight Variable",
@@ -200,37 +205,291 @@
   </head>
   <body>
     <div id="root">
-      <main class="public-shell" aria-label="Sign in">
-        <div class="public-shell__frame">
-          <div class="public-shell__actions">
-            <a
-              id="public-auth-link"
-              class="public-shell__control"
-              href="/auth/github"
-              aria-disabled="true"
-              tabindex="-1"
-            >
-              <span id="public-auth-label">Sign in</span>
-              <svg
-                class="public-shell__icon"
-                width="16"
-                height="16"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <line x1="5" y1="12" x2="19" y2="12"></line>
-                <polyline points="12 5 19 12 12 19"></polyline>
-              </svg>
-              <span id="public-auth-progress" class="public-shell__progress" aria-hidden="true"></span>
+      <div class="landing">
+        <header class="landing__header">
+          <div class="landing__wrap landing__header-inner">
+            <a class="landing__brand" href="/" aria-label="Cycloid home">
+              <span class="landing__spark" aria-hidden="true"></span>
+              Cycloid
             </a>
+            <nav class="landing__nav" aria-label="Primary">
+              <a class="landing__nav-link" href="#how-it-works">How it works</a>
+              <a class="landing__nav-link" href="#where-work-starts">Where work starts</a>
+              <a class="landing__nav-link" href="#integrations">Integrations</a>
+              <a class="landing__btn landing__btn--small" href="/auth/github">Sign in</a>
+            </nav>
           </div>
-        </div>
-      </main>
+        </header>
+
+        <main>
+          <section class="landing__hero" aria-labelledby="landing-title">
+            <div class="landing__wrap landing__hero-grid">
+              <div class="landing__hero-copy">
+                <p class="landing__eyebrow">Background coding agent</p>
+                <h1 id="landing-title" class="landing__title">Send a task.<br />Get a pull request.</h1>
+                <p class="landing__lede">
+                  Cycloid runs Codex or Claude Code in an isolated sandbox with your repo, tools, and context. It opens
+                  the pull request as you, then stays on it through CI and review until it is ready to merge.
+                </p>
+                <div class="landing__cta-row">
+                  <a
+                    id="public-auth-link"
+                    class="landing__btn landing__btn--primary"
+                    href="/auth/github"
+                    aria-disabled="true"
+                    tabindex="-1"
+                  >
+                    <span class="landing__btn-label">
+                      <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                        <path
+                          d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"
+                        />
+                      </svg>
+                      <span id="public-auth-label">Continue with GitHub</span>
+                    </span>
+                    <svg
+                      class="landing__btn-icon"
+                      width="16"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <line x1="5" y1="12" x2="19" y2="12"></line>
+                      <polyline points="12 5 19 12 12 19"></polyline>
+                    </svg>
+                    <span id="public-auth-progress" class="public-shell__progress" aria-hidden="true"></span>
+                  </a>
+                  <a class="landing__btn" href="#how-it-works">See how it works</a>
+                </div>
+              </div>
+
+              <figure class="landing__preview" aria-label="Example Cycloid session">
+                <div class="landing__preview-bar">
+                  <span class="landing__preview-title">Fix retry backoff in webhook delivery</span>
+                  <span class="landing__status"><span class="landing__dot" aria-hidden="true"></span>Running</span>
+                </div>
+                <ol class="landing__events">
+                  <li class="landing__event landing__event--done">
+                    <span class="landing__event-mark" aria-hidden="true">✓</span>
+                    <span>Task received from Slack<span class="landing__event-detail">#eng-backend</span></span>
+                    <span class="landing__event-meta">0:00</span>
+                  </li>
+                  <li class="landing__event landing__event--done">
+                    <span class="landing__event-mark" aria-hidden="true">✓</span>
+                    <span
+                      >Sandbox ready<span class="landing__event-detail"
+                        >Repo checked out, dependencies installed</span
+                      ></span
+                    >
+                    <span class="landing__event-meta">0:41</span>
+                  </li>
+                  <li class="landing__event landing__event--done">
+                    <span class="landing__event-mark" aria-hidden="true">✓</span>
+                    <span
+                      >Edited 3 files<span class="landing__event-detail landing__mono"
+                        >src/webhooks/retry.ts</span
+                      ></span
+                    >
+                    <span class="landing__event-meta">6:12</span>
+                  </li>
+                  <li class="landing__event landing__event--done">
+                    <span class="landing__event-mark" aria-hidden="true">✓</span>
+                    <span
+                      >Opened pull request as you<span class="landing__event-detail landing__mono"
+                        >fix/webhook-retry-backoff</span
+                      ></span
+                    >
+                    <span class="landing__event-meta">9:03</span>
+                  </li>
+                  <li class="landing__event landing__event--live">
+                    <span class="landing__event-mark" aria-hidden="true">●</span>
+                    <span>Fixing red CI<span class="landing__event-detail">1 failing check</span></span>
+                    <span class="landing__event-meta">11:27</span>
+                  </li>
+                </ol>
+                <figcaption class="landing__preview-foot">
+                  <span>Codex · isolated sandbox</span>
+                  <span>Example session</span>
+                </figcaption>
+              </figure>
+            </div>
+          </section>
+
+          <section id="how-it-works" class="landing__section" aria-labelledby="how-title">
+            <div class="landing__wrap">
+              <div class="landing__section-head">
+                <h2 id="how-title" class="landing__h2">From request to mergeable PR</h2>
+                <p class="landing__section-lede">
+                  You describe the work. Cycloid does it in the background and shows the proof.
+                </p>
+              </div>
+              <div class="landing__grid">
+                <article class="landing__cell">
+                  <span class="landing__step">01</span>
+                  <h3 class="landing__h3">Send a task</h3>
+                  <p>From Slack, the web app, the API, or a labeled Linear or Jira issue.</p>
+                </article>
+                <article class="landing__cell">
+                  <span class="landing__step">02</span>
+                  <h3 class="landing__h3">Cycloid works in a sandbox</h3>
+                  <p>Each session gets its own isolated sandbox with your repo, tools, and integrations.</p>
+                </article>
+                <article class="landing__cell">
+                  <span class="landing__step">03</span>
+                  <h3 class="landing__h3">The PR opens as you</h3>
+                  <p>Pull requests open under your GitHub identity, so review and ownership work as usual.</p>
+                </article>
+                <article class="landing__cell">
+                  <span class="landing__step">04</span>
+                  <h3 class="landing__h3">It stays on the PR</h3>
+                  <p>Cycloid fixes red CI and, when you turn it on, handles review comments and QA.</p>
+                </article>
+              </div>
+            </div>
+          </section>
+
+          <section id="where-work-starts" class="landing__section" aria-labelledby="sources-title">
+            <div class="landing__wrap">
+              <div class="landing__section-head">
+                <h2 id="sources-title" class="landing__h2">Start work where it already lives</h2>
+                <p class="landing__section-lede">
+                  Every surface feeds the same session, so progress is visible in one place.
+                </p>
+              </div>
+              <div class="landing__sources">
+                <div class="landing__source">
+                  <span class="landing__source-name">Slack</span>
+                  <span class="landing__source-how">Mention Cycloid in a thread or DM it.</span>
+                </div>
+                <div class="landing__source">
+                  <span class="landing__source-name">Web app</span>
+                  <span class="landing__source-how">Write the task in the composer and watch it run.</span>
+                </div>
+                <div class="landing__source">
+                  <span class="landing__source-name">GitHub</span>
+                  <span class="landing__source-how"
+                    >Comment <span class="landing__mono">@cycloid</span> on an issue or PR.</span
+                  >
+                </div>
+                <div class="landing__source">
+                  <span class="landing__source-name">API and CLI</span>
+                  <span class="landing__source-how">Create sessions from scripts and pipelines.</span>
+                </div>
+                <div class="landing__source">
+                  <span class="landing__source-name">Linear</span>
+                  <span class="landing__source-how">Add the trigger label to an issue.</span>
+                </div>
+                <div class="landing__source">
+                  <span class="landing__source-name">Jira</span>
+                  <span class="landing__source-how">Add the trigger label to an issue.</span>
+                </div>
+                <div class="landing__source">
+                  <span class="landing__source-name">PagerDuty</span>
+                  <span class="landing__source-how">Start investigating when an incident opens.</span>
+                </div>
+                <div class="landing__source">
+                  <span class="landing__source-name">Schedules</span>
+                  <span class="landing__source-how">Run recurring work on a cron.</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section id="integrations" class="landing__section" aria-labelledby="integrations-title">
+            <div class="landing__wrap">
+              <div class="landing__section-head">
+                <h2 id="integrations-title" class="landing__h2">The context your engineers use</h2>
+                <p class="landing__section-lede">
+                  Connect the systems behind your code. Cycloid reads logs, issues, and flags while it works.
+                </p>
+              </div>
+              <ul class="landing__integrations">
+                <li class="landing__chip">GitHub</li>
+                <li class="landing__chip">Slack</li>
+                <li class="landing__chip">Linear</li>
+                <li class="landing__chip">Jira</li>
+                <li class="landing__chip">Notion</li>
+                <li class="landing__chip">Sentry</li>
+                <li class="landing__chip">Datadog</li>
+                <li class="landing__chip">LaunchDarkly</li>
+                <li class="landing__chip">Vercel</li>
+                <li class="landing__chip">Neon</li>
+                <li class="landing__chip">Braintrust</li>
+                <li class="landing__chip">Cloudflare D1</li>
+                <li class="landing__chip landing__chip--muted">Your MCP servers</li>
+              </ul>
+            </div>
+          </section>
+
+          <section class="landing__section" aria-labelledby="control-title">
+            <div class="landing__wrap">
+              <div class="landing__section-head">
+                <h2 id="control-title" class="landing__h2">Built to be trusted with your repo</h2>
+              </div>
+              <div class="landing__grid landing__grid--3">
+                <article class="landing__cell">
+                  <h3 class="landing__h3">Isolated by default</h3>
+                  <p>Every session runs in its own isolated sandbox, not on your machines.</p>
+                </article>
+                <article class="landing__cell">
+                  <h3 class="landing__h3">Credentials stay server-side</h3>
+                  <p>
+                    Auth, repo access, and integration keys are resolved by Cycloid's control plane, never the browser.
+                  </p>
+                </article>
+                <article class="landing__cell">
+                  <h3 class="landing__h3">Your choice of model</h3>
+                  <p>
+                    Pick the model per task. Codex works out of the box; Claude Code runs with your own Anthropic key.
+                  </p>
+                </article>
+              </div>
+            </div>
+          </section>
+
+          <section class="landing__closing" aria-labelledby="closing-title">
+            <div class="landing__wrap">
+              <h2 id="closing-title" class="landing__h2">Send Cycloid its first task</h2>
+              <p class="landing__section-lede">Sign in with GitHub, pick a repo, and describe the change.</p>
+              <div class="landing__cta-row">
+                <a class="landing__btn landing__btn--primary" href="/auth/github">
+                  <span>Continue with GitHub</span>
+                  <svg
+                    class="landing__btn-icon"
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="12 5 19 12 12 19"></polyline>
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </section>
+        </main>
+
+        <footer class="landing__footer">
+          <div class="landing__wrap landing__footer-inner">
+            <span>Cycloid</span>
+            <nav class="landing__footer-links" aria-label="Footer">
+              <a href="https://status.trycycloid.com/">Status</a>
+              <a href="/auth/github">Sign in</a>
+            </nav>
+          </div>
+        </footer>
+      </div>
     </div>
     <script type="module" src="/src/public-main.ts"></script>
   </body>

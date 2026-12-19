@@ -105,7 +105,7 @@ function bootstrapPublicShell() {
         if (action === "enable_sign_in") {
           resetAuthClick(link);
           sessionStorage.removeItem(AUTHENTICATED_RELOAD_KEY);
-          setAuthLabel(label, "Sign in");
+          setAuthLabel(label, "Continue with GitHub");
           setLinkPending(link, false);
           return;
         }
